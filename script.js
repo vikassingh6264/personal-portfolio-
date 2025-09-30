@@ -5,11 +5,19 @@ menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
 
 // Theme toggle (persist)
 const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('.theme-icon');
 const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+if (savedTheme === 'light') {
+  document.documentElement.classList.add('light');
+  themeIcon.textContent = '☀️';
+}
+
 themeToggle.addEventListener('click', () => {
   document.documentElement.classList.toggle('light');
-  localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+  const isLight = document.documentElement.classList.contains('light');
+  themeIcon.textContent = isLight ? '☀️' : '🌙';
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
 });
 
 // Year set

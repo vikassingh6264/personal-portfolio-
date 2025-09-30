@@ -122,6 +122,31 @@ header {
   border-radius: 12px
 }
 
+/* Theme Toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background 0.3s ease, transform 0.2s ease
+}
+
+.theme-toggle:hover {
+  background: var(--glass);
+  transform: scale(1.1)
+}
+
+.theme-icon {
+  font-size: 18px;
+  transition: transform 0.3s ease
+}
+
+.theme-toggle:active .theme-icon {
+  transform: rotate(180deg)
+}
+
 @media (max-width: 880px) {
   .menu-btn {
     display: block
@@ -142,6 +167,11 @@ header {
     opacity: 0;
     pointer-events: none;
     transition: .2s ease;
+  }
+
+  .theme-toggle {
+    justify-content: center;
+    margin-top: 8px
   }
 
   .navlinks.open {
